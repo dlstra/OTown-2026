@@ -784,6 +784,32 @@
   }
   table.sched tr td:first-child{color:var(--ash); white-space:nowrap;}
   table.sched td.placeholder{color:var(--steel); font-style:italic;}
+  /* where the season stands: set by the script under the events table */
+  table.sched tr.is-past td{color:var(--steel); opacity:.55;}
+  table.sched tr.is-past td:first-child::before{content:"\2713\00a0"; color:var(--rose);}
+  table.sched tr.is-next td{background:var(--maroon-dim); color:var(--bone); border-bottom-color:var(--maroon-hi);}
+  table.sched tr.is-next td:first-child{color:var(--bone); box-shadow:inset 4px 0 0 var(--crimson); font-weight:700;}
+  .next-badge{
+    display:inline-block; margin-left:.6em; vertical-align:middle;
+    font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:.7rem;
+    letter-spacing:.12em; text-transform:uppercase;
+    padding:.2em .55em; background:var(--crimson); color:#fff;
+  }
+  /* next-tournament countdown under the hero */
+  .countdown{background:var(--ink); border-top:1px solid var(--steel-line); border-bottom:1px solid var(--steel-line); padding:2.4rem 0; text-align:center;}
+  .countdown[hidden]{display:none;}
+  .countdown .eyebrow{justify-content:center; color:var(--rose); margin-bottom:.6rem;}
+  .countdown .eyebrow::after{content:""; width:28px; height:2px; background:var(--maroon-hi); display:inline-block;}
+  .cd-name{font-family:'Anton',sans-serif; font-size:clamp(1.6rem,3.4vw,2.4rem); letter-spacing:.03em; color:var(--bone); text-transform:uppercase; line-height:1.1;}
+  .cd-where{color:var(--ash); margin:.4rem 0 1.4rem; font-size:.95rem;}
+  .cd-clock{display:flex; justify-content:center; gap:clamp(.4rem,1.6vw,1rem); flex-wrap:nowrap;}
+  .cd-unit{min-width:clamp(64px,19vw,84px); padding:.8rem .4rem; background:var(--ink-raised); border:1px solid var(--maroon-dim);}
+  .cd-num{display:block; font-family:'Anton',sans-serif; font-size:clamp(1.8rem,4vw,2.6rem); color:var(--bone); line-height:1; font-variant-numeric:tabular-nums;}
+  .cd-lbl{display:block; margin-top:.35rem; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--rose);}
+  .cd-live{font-family:'Anton',sans-serif; font-size:1.6rem; color:var(--crimson); letter-spacing:.04em;}
+  .cd-link{display:inline-block; margin-top:1.2rem; color:var(--ash); font-size:.85rem; text-decoration:none; border-bottom:1px solid var(--maroon-hi);}
+  .cd-link:hover{color:var(--bone);}
+  .next-when{display:block; margin-top:.2rem; font-size:.78rem; color:var(--rose); letter-spacing:.04em;}
   .type-pill{
     font-family:'Barlow Condensed',sans-serif;
     font-weight:700; font-size:.75rem;
@@ -1361,6 +1387,60 @@
   </a>
 </section>
 
+<section class="countdown" id="nextTourney" hidden aria-live="off">
+  <div class="wrap">
+    <div class="eyebrow label">Next Tournament</div>
+    <div class="cd-name" id="cdName"></div>
+    <div class="cd-where" id="cdWhere"></div>
+    <div class="cd-clock" id="cdClock">
+      <div class="cd-unit"><span class="cd-num" id="cdD">0</span><span class="cd-lbl">Days</span></div>
+      <div class="cd-unit"><span class="cd-num" id="cdH">00</span><span class="cd-lbl">Hours</span></div>
+      <div class="cd-unit"><span class="cd-num" id="cdM">00</span><span class="cd-lbl">Min</span></div>
+      <div class="cd-unit"><span class="cd-num" id="cdS">00</span><span class="cd-lbl">Sec</span></div>
+    </div>
+    <a class="cd-link" href="#schedule">See the full schedule</a>
+  </div>
+</section>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  // Counts down to the next event in the Events Schedule table further down the
+  // page, so dates only ever need editing in that table. Clock targets 8:00 AM
+  // local time on the event's first day.
+  var START_HOUR = 8;
+  var box = document.getElementById('nextTourney');
+  var rows = document.querySelectorAll('#eventsTable tbody tr');
+  var now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var pick = null;
+  for (var i = 0; i < rows.length && !pick; i++){
+    var c = rows[i].cells; if (!c || c.length < 3) continue;
+    var m = c[0].textContent.trim().match(/^(\d{1,2})\/(\d{1,2})(?:\s*[\u2013-]\s*(\d{1,2}))?\/(\d{2})$/);
+    if (!m) continue;
+    var y = 2000 + parseInt(m[4], 10), mo = parseInt(m[1], 10) - 1;
+    var end = new Date(y, mo, parseInt(m[3] || m[2], 10));
+    if (end < today) continue;
+    pick = { name: c[1].childNodes[0].textContent.trim(), where: c[2].textContent.trim(),
+             date: c[0].textContent.trim(), start: new Date(y, mo, parseInt(m[2], 10), START_HOUR), end: end };
+  }
+  if (!pick) return;
+  document.getElementById('cdName').textContent = pick.name;
+  document.getElementById('cdWhere').textContent = pick.date + ' \u00b7 ' + pick.where;
+  box.hidden = false;
+  var clock = document.getElementById('cdClock');
+  function pad(n){ return n < 10 ? '0' + n : '' + n; }
+  function tick(){
+    var ms = pick.start - new Date();
+    if (ms <= 0){ clock.innerHTML = '<div class="cd-live">Today \u2014 Go Mat Cats!</div>'; return; }
+    var s = Math.floor(ms / 1000);
+    document.getElementById('cdD').textContent = Math.floor(s / 86400);
+    document.getElementById('cdH').textContent = pad(Math.floor(s % 86400 / 3600));
+    document.getElementById('cdM').textContent = pad(Math.floor(s % 3600 / 60));
+    document.getElementById('cdS').textContent = pad(s % 60);
+    setTimeout(tick, 1000);
+  }
+  tick();
+});
+</script>
+
 
 <div class="claw-divider" role="presentation"><svg class="rake-svg" viewBox="0 0 64 46" width="128" height="42" aria-hidden="true"><path class="pA" transform="translate(4,13.0)" d="M-0.15,0.0 L-0.53,1.43 L-1.12,2.86 L-1.25,4.29 L-1.27,5.71 L-1.18,7.14 L-1.56,8.57 L-1.58,10.0 L-1.4,11.43 L-1.35,12.86 L-1.12,14.29 L-0.87,15.71 L-0.93,17.14 L-0.78,18.57 L-0.15,20.0 L0.15,20.0 L1.19,18.57 L1.71,17.14 L2.0,15.71 L2.53,14.29 L2.97,12.86 L3.15,11.43 L3.38,10.0 L3.32,8.57 L2.8,7.14 L2.68,5.71 L2.37,4.29 L1.9,2.86 L0.93,1.43 L0.15,0.0 Z"/><path class="pB" transform="translate(18,6.0)" d="M-0.15,0.0 L-1.08,2.43 L-0.83,4.86 L-0.89,7.29 L-1.54,9.71 L-1.09,12.14 L-1.07,14.57 L-1.39,17.0 L-1.2,19.43 L-1.51,21.86 L-1.08,24.29 L-1.45,26.71 L-0.94,29.14 L-0.86,31.57 L-0.15,34.0 L0.15,34.0 L1.53,31.57 L2.24,29.14 L3.32,26.71 L3.43,24.29 L4.22,21.86 L4.13,19.43 L4.39,17.0 L3.99,14.57 L3.79,12.14 L3.89,9.71 L2.76,7.29 L2.13,4.86 L1.75,2.43 L0.15,0.0 Z"/><path class="pC" transform="translate(32,0.0)" d="M-0.15,0.0 L-1.4,3.29 L-1.9,6.57 L-2.21,9.86 L-1.96,13.14 L-2.43,16.43 L-2.42,19.71 L-2.52,23.0 L-2.25,26.29 L-2.19,29.57 L-2.18,32.86 L-1.81,36.14 L-1.61,39.43 L-0.86,42.71 L-0.15,46.0 L0.15,46.0 L1.17,42.71 L2.22,39.43 L2.68,36.14 L3.27,32.86 L3.45,29.57 L3.61,26.29 L3.92,23.0 L3.79,19.71 L3.69,16.43 L3.06,13.14 L3.08,9.86 L2.51,6.57 L1.71,3.29 L0.15,0.0 Z"/><path class="pB" transform="translate(46,6.0)" d="M-0.15,0.0 L-1.6,2.43 L-2.55,4.86 L-2.85,7.29 L-3.89,9.71 L-3.8,12.14 L-4.32,14.57 L-4.06,17.0 L-4.37,19.43 L-3.77,21.86 L-3.71,24.29 L-3.18,26.71 L-2.51,29.14 L-1.44,31.57 L-0.15,34.0 L0.15,34.0 L0.77,31.57 L1.21,29.14 L1.31,26.71 L1.37,24.29 L1.07,21.86 L1.45,19.43 L1.06,17.0 L1.4,14.57 L1.1,12.14 L1.54,9.71 L0.98,7.29 L1.25,4.86 L0.93,2.43 L0.15,0.0 Z"/><path class="pA" transform="translate(60,13.0)" d="M-0.15,0.0 L-1.06,1.43 L-2.04,2.86 L-2.5,4.29 L-2.52,5.71 L-3.19,7.14 L-3.22,8.57 L-2.93,10.0 L-3.41,11.43 L-2.82,12.86 L-2.57,14.29 L-2.25,15.71 L-1.84,17.14 L-0.91,18.57 L-0.15,20.0 L0.15,20.0 L0.51,18.57 L1.06,17.14 L1.13,15.71 L1.16,14.29 L1.2,12.86 L1.66,11.43 L1.13,10.0 L1.47,8.57 L1.57,7.14 L1.11,5.71 L1.38,4.29 L1.26,2.86 L0.66,1.43 L0.15,0.0 Z"/></svg></div>
 
@@ -1573,7 +1653,7 @@
     </script>
 
     <div class="table-wrap">
-      <table class="sched">
+      <table class="sched" id="eventsTable">
         <caption>Events <span class="accent">Schedule</span></caption>
         <thead>
           <tr><th>Date</th><th>Event</th><th>Location</th><th>Type</th></tr>
@@ -1587,6 +1667,31 @@
           <tr><td>2/6&ndash;7/27</td><td>Lonestar Nationals &amp; Rookie/Novice State Tournament</td><td>The OC &middot; Forney, TX</td><td><span class="type-pill">Tournament</span></td></tr>
         </tbody>
       </table>
+      <script>
+      (function(){
+        // Fade finished events and flag the next one, from the visitor's own date.
+        // Dates in the first column read M/D/YY, or M/D-D/YY for a two-day event.
+        var rows = document.querySelectorAll('#eventsTable tbody tr');
+        var now = new Date(); var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        var nextDone = false;
+        rows.forEach(function(row){
+          var cell = row.cells[0]; if (!cell) return;
+          var m = cell.textContent.trim().match(/^(\d{1,2})\/(\d{1,2})(?:\s*[\u2013-]\s*(\d{1,2}))?\/(\d{2})$/);
+          if (!m) return;
+          var y = 2000 + parseInt(m[4], 10), mo = parseInt(m[1], 10) - 1;
+          var start = new Date(y, mo, parseInt(m[2], 10));
+          var end = new Date(y, mo, parseInt(m[3] || m[2], 10));
+          if (end < today){ row.classList.add('is-past'); return; }
+          if (nextDone) return;
+          nextDone = true;
+          row.classList.add('is-next');
+          var days = Math.round((start - today) / 86400000);
+          var when = days <= 0 ? 'Happening now' : days === 1 ? 'Tomorrow' : 'In ' + days + ' days';
+          var name = row.cells[1];
+          name.insertAdjacentHTML('beforeend', '<span class="next-badge">Up next</span><span class="next-when">' + when + '</span>');
+        });
+      })();
+      </script>
     </div>
 
   </div>

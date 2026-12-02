@@ -788,6 +788,32 @@
   }
   table.sched tr td:first-child{color:var(--ash); white-space:nowrap;}
   table.sched td.placeholder{color:var(--steel); font-style:italic;}
+  /* where the season stands: set by the script under the events table */
+  table.sched tr.is-past td{color:var(--steel); opacity:.55;}
+  table.sched tr.is-past td:first-child::before{content:"\2713\00a0"; color:var(--rose);}
+  table.sched tr.is-next td{background:var(--maroon-dim); color:var(--bone); border-bottom-color:var(--maroon-hi);}
+  table.sched tr.is-next td:first-child{color:var(--bone); box-shadow:inset 4px 0 0 var(--crimson); font-weight:700;}
+  .next-badge{
+    display:inline-block; margin-left:.6em; vertical-align:middle;
+    font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:.7rem;
+    letter-spacing:.12em; text-transform:uppercase;
+    padding:.2em .55em; background:var(--crimson); color:#fff;
+  }
+  /* next-tournament countdown under the hero */
+  .countdown{background:var(--ink); border-top:1px solid var(--steel-line); border-bottom:1px solid var(--steel-line); padding:2.4rem 0; text-align:center;}
+  .countdown[hidden]{display:none;}
+  .countdown .eyebrow{justify-content:center; color:var(--rose); margin-bottom:.6rem;}
+  .countdown .eyebrow::after{content:""; width:28px; height:2px; background:var(--maroon-hi); display:inline-block;}
+  .cd-name{font-family:'Anton',sans-serif; font-size:clamp(1.6rem,3.4vw,2.4rem); letter-spacing:.03em; color:var(--bone); text-transform:uppercase; line-height:1.1;}
+  .cd-where{color:var(--ash); margin:.4rem 0 1.4rem; font-size:.95rem;}
+  .cd-clock{display:flex; justify-content:center; gap:clamp(.4rem,1.6vw,1rem); flex-wrap:nowrap;}
+  .cd-unit{min-width:clamp(64px,19vw,84px); padding:.8rem .4rem; background:var(--ink-raised); border:1px solid var(--maroon-dim);}
+  .cd-num{display:block; font-family:'Anton',sans-serif; font-size:clamp(1.8rem,4vw,2.6rem); color:var(--bone); line-height:1; font-variant-numeric:tabular-nums;}
+  .cd-lbl{display:block; margin-top:.35rem; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--rose);}
+  .cd-live{font-family:'Anton',sans-serif; font-size:1.6rem; color:var(--crimson); letter-spacing:.04em;}
+  .cd-link{display:inline-block; margin-top:1.2rem; color:var(--ash); font-size:.85rem; text-decoration:none; border-bottom:1px solid var(--maroon-hi);}
+  .cd-link:hover{color:var(--bone);}
+  .next-when{display:block; margin-top:.2rem; font-size:.78rem; color:var(--rose); letter-spacing:.04em;}
   .type-pill{
     font-family:'Barlow Condensed',sans-serif;
     font-weight:700; font-size:.75rem;
