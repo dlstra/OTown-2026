@@ -60,6 +60,7 @@ def nav(active=""):
       <a href="{{{{SPONSORS_URL}}}}">Sponsors</a>
       <a href="{{{{STORE_URL}}}}">Store</a>
       <a href="{{{{CONTACT_URL}}}}">Contact Us</a>
+      <a href="https://billing.stripe.com/p/login/3cIaEW2Bn02Fbh44bC3Nm00" target="_blank" rel="noopener">Membership</a>
     </nav>
     <a class="btn" href="{REGISTER_HREF}" target="_blank" rel="noopener"><span class="cta-long">Register Now</span><span class="cta-short">Register</span></a>
     <button class="nav-toggle" id="navToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span></button>
@@ -112,6 +113,7 @@ FOOTER = '''<footer>
         <a href="{{SPONSORS_URL}}">Sponsors</a>
         <a href="{{STORE_URL}}">Team Store</a>
         <a href="{{CONTACT_URL}}">Contact Us</a>
+        <a href="https://billing.stripe.com/p/login/3cIaEW2Bn02Fbh44bC3Nm00" target="_blank" rel="noopener">Manage Membership</a>
       </div>
     </div>
     <div class="footer-inner">
