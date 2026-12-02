@@ -164,13 +164,13 @@
     display:flex; align-items:center; justify-content:space-between;
     gap:2rem;
   }
-  .brand{display:flex; align-items:center; gap:.85rem;}
+  .brand{display:flex; align-items:center; gap:.85rem; flex-shrink:0;}
   .brand img{height:46px; width:46px; border-radius:50%; object-fit:cover; box-shadow:0 0 0 2px var(--maroon), var(--shadow);}
   .brand-text{display:flex; flex-direction:column; line-height:1.05;}
   .brand-text .big{font-family:'Anton',sans-serif; font-size:1.35rem; letter-spacing:.03em; color:var(--bone);}
-  .brand-text .small{font-family:'Barlow Condensed',sans-serif; font-weight:600; font-size:.72rem; letter-spacing:.22em; color:var(--rose);}
+  .brand-text .small{font-family:'Barlow Condensed',sans-serif; font-weight:600; font-size:.72rem; letter-spacing:.22em; color:var(--rose); white-space:nowrap;}
 
-  nav.links{display:flex; align-items:center; gap:2.1rem;}
+  nav.links{display:flex; align-items:center; gap:clamp(1rem,1.9vw,2.1rem); min-width:0;}
   nav.links a{
     font-family:'Barlow Condensed',sans-serif;
     font-weight:600; font-size:.86rem;
@@ -323,7 +323,6 @@
     max-width:500px;
     width:100%;
     filter:drop-shadow(0 30px 60px rgba(0,0,0,.65));
-    animation:heroFloat 7s ease-in-out infinite;
   }
   @keyframes heroFloat{
     0%,100%{transform:translateY(0);}
@@ -1268,7 +1267,7 @@
   .footer-meta a{color:var(--ash); transition:color .15s;}
   .footer-meta a:hover, .footer-meta a:focus-visible{color:var(--rose);}
 
-  @media (max-width:880px){
+  @media (max-width:1160px){
     .nav-toggle{display:inline-flex;}
     .nav-inner{gap:1rem;}
     /* the inline link row becomes a drop-down panel */
@@ -1314,6 +1313,75 @@
     .cta-long{display:none;}
     .cta-short{display:inline;}
     .hero-facts{gap:0 1.1rem;}
+  }
+
+  /* ================= HERO REFRESH (Dec 2026) =================
+     Athletic headline, a bigger mascot that breaks out of its column,
+     an angled bottom edge, and a one-time "pounce" with claw slashes. */
+  .hero{clip-path:polygon(0 0,100% 0,100% calc(100% - 56px),0 100%); padding-bottom:110px;}
+  .hero-grid{grid-template-columns:1fr 1.05fr; gap:1rem;}
+  .hero h1{
+    font-family:'Anton',sans-serif; font-weight:400;
+    font-size:clamp(3.4rem,8.4vw,7rem); line-height:.9; letter-spacing:.005em;
+    text-transform:uppercase; transform:skewX(-7deg); transform-origin:left bottom;
+  }
+  .hero h1 .silver{color:var(--bone); text-shadow:0 4px 0 rgba(0,0,0,.55);}
+  .hero h1 .accent{
+    margin-top:.04em; letter-spacing:.01em; word-spacing:0;
+    -webkit-text-stroke:0; paint-order:normal;
+    background:linear-gradient(100deg,#ff4d6d 0%,#e2264b 38%,#b3133a 70%,#ff5a77 100%);
+    background-size:220% 100%;
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(0 0 22px rgba(226,38,75,.45)) drop-shadow(0 4px 0 rgba(0,0,0,.6));
+  }
+  .hero .sub{font-style:normal; font-size:1.12rem; margin-top:1.4rem;}
+  .hero-art{margin-right:clamp(-90px,-5vw,0px);}
+  .mascot-stage{position:relative; width:100%; max-width:640px; transform:rotate(var(--lean,0deg)); transition:transform .5s cubic-bezier(.2,.8,.2,1);}
+  .hero-art .mascot-stage img{max-width:none; width:100%; display:block; position:relative; z-index:2;}
+  .claw-slash{position:absolute; inset:-6% -10% -2% -12%; width:122%; height:108%; z-index:1; pointer-events:none; overflow:visible;}
+  .claw-slash .slash-mark{fill:url(#slashGrad); filter:drop-shadow(0 0 14px rgba(226,38,75,.6));}
+  .claw-slash .slash-reveal{stroke-dasharray:700; stroke-dashoffset:700;}
+  .eye-glint{position:absolute; z-index:3; width:5.5%; aspect-ratio:1; border-radius:50%; opacity:0; pointer-events:none;
+    background:radial-gradient(circle,rgba(255,236,170,.95) 0 18%,rgba(255,200,90,.55) 35%,transparent 70%);
+    transform:translate(-50%,-50%) scale(.4); mix-blend-mode:screen;}
+  .eye-glint.l{left:48.5%; top:51.8%;} .eye-glint.r{left:57.3%; top:51.8%;}
+
+  /* one-time entrance, then a slow idle */
+  .hero-ready .hero h1 .silver{animation:slamIn .55s cubic-bezier(.2,.9,.2,1.2) .05s both;}
+  .hero-ready .hero h1 .accent{animation:slamIn .55s cubic-bezier(.2,.9,.2,1.2) .22s both, sheen 6s ease-in-out 1.6s infinite;}
+  .hero-ready .mascot-stage img{animation:pounce 1.1s cubic-bezier(.25,.9,.3,1) .15s both, breathe 5.5s ease-in-out 1.6s infinite;}
+  .hero-ready .claw-slash .slash-reveal{animation:slash .3s cubic-bezier(.6,0,.4,1) forwards;}
+  .hero-ready .claw-slash mask:nth-of-type(1) .slash-reveal{animation-delay:.72s;}
+  .hero-ready .claw-slash mask:nth-of-type(2) .slash-reveal{animation-delay:.80s;}
+  .hero-ready .claw-slash mask:nth-of-type(3) .slash-reveal{animation-delay:.88s;}
+  .hero-ready .claw-slash .slash-mark{animation:slashSettle .9s ease 1.6s forwards;}
+  .hero-ready .eye-glint{animation:glint 9s ease-in-out 1.15s infinite;}
+  @keyframes slamIn{0%{opacity:0; transform:translateX(-40px) skewX(-14deg);} 100%{opacity:1; transform:none;}}
+  @keyframes sheen{0%,100%{background-position:0% 0;} 50%{background-position:100% 0;}}
+  @keyframes pounce{
+    0%{opacity:0; transform:translateY(70px) scale(.86);}
+    45%{opacity:1; transform:translateY(-18px) scale(1.05);}
+    62%{transform:translateY(6px) scale(.985,1.01);}
+    72%{transform:translateX(-5px) rotate(-1.2deg);}
+    80%{transform:translateX(5px) rotate(1.2deg);}
+    88%{transform:translateX(-2px) rotate(-.4deg);}
+    100%{transform:none;}
+  }
+  @keyframes breathe{0%,100%{transform:translateY(0) scale(1);} 50%{transform:translateY(-8px) scale(1.012);}}
+  @keyframes slash{to{stroke-dashoffset:0;}}
+  @keyframes slashSettle{to{opacity:.5;}}
+  @keyframes glint{0%,4%{opacity:0; transform:translate(-50%,-50%) scale(.4);} 7%{opacity:1; transform:translate(-50%,-50%) scale(1.15);} 12%,100%{opacity:0; transform:translate(-50%,-50%) scale(.4);}}
+  @media (max-width:900px){
+    .hero{clip-path:polygon(0 0,100% 0,100% calc(100% - 32px),0 100%);}
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-art{margin-right:0;}
+    .mascot-stage{max-width:340px; margin:0 auto;}
+    .hero h1{font-size:clamp(3rem,15vw,4.6rem);}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .hero-ready .hero h1 span, .hero-ready .mascot-stage img, .hero-ready .eye-glint{animation:none !important;}
+    .hero-ready .claw-slash .slash-reveal{animation:none !important; stroke-dashoffset:0;}
+    .hero-ready .claw-slash .slash-mark{animation:none !important; opacity:.5;}
   }
 </style>
 </head>
