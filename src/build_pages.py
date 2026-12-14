@@ -155,13 +155,13 @@ ABOUT_SECTION = '''<section class="band" id="about-content">
     </div>
     <div class="coach-grid">
       <div class="coach-card reveal">
-        <div class="avatar has-photo"><img src="assets/coaches/zachary-reese.webp" alt="Zachary Reese, Director" loading="lazy" width="480" height="600"></div>
+        <div class="avatar has-photo"><img src="assets/coaches/zachary-reese.webp" alt="Zachary Reese, Director" loading="lazy" width="640" height="800"></div>
         <span class="role-badge">Director</span>
         <h3>Zachary Reese</h3>
         <p class="placeholder">Full staff bios go up before the season opener. Reach out any time in the meantime &mdash; we&rsquo;re happy to talk through the program.</p>
       </div>
       <div class="coach-card reveal">
-        <div class="avatar has-photo"><img src="assets/coaches/head-coach.webp" alt="O-Town Mat Cats head coach" loading="lazy" width="480" height="600"></div>
+        <div class="avatar has-photo"><img src="assets/coaches/head-coach.webp" alt="O-Town Mat Cats head coach" loading="lazy" width="640" height="800"></div>
         <span class="role-badge">Head Coach</span>
         <h3 class="placeholder">Coach Announced Soon</h3>
         <p class="placeholder">Full staff bios go up before the season opener. Reach out any time in the meantime &mdash; we&rsquo;re happy to talk through the program.</p>
