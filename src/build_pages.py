@@ -166,12 +166,6 @@ ABOUT_SECTION = '''<section class="band" id="about-content">
         <h3 class="placeholder">Coach Announced Soon</h3>
         <p class="placeholder">Full staff bios go up before the season opener. Reach out any time in the meantime &mdash; we&rsquo;re happy to talk through the program.</p>
       </div>
-      <div class="coach-card reveal">
-        <div class="avatar">A</div>
-        <span class="role-badge">Assistant Coach</span>
-        <h3 class="placeholder">Coach Announced Soon</h3>
-        <p class="placeholder">Full staff bios go up before the season opener. Reach out any time in the meantime &mdash; we&rsquo;re happy to talk through the program.</p>
-      </div>
     </div>
   </div>
 </section>
