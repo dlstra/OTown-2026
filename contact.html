@@ -657,6 +657,39 @@
     color:var(--rose);
   }
 
+  /* ---------- TEAM PHOTO SLIDESHOW (sits in the highlights-video spot) ---------- */
+  .photo-slider{aspect-ratio:3000 / 2216; background:var(--void);}
+  .photo-slider::before{display:none;}
+  .photo-slider .slide{
+    position:absolute; inset:0; width:100%; height:100%;
+    object-fit:cover; display:block;
+    opacity:0; transition:opacity .5s ease;
+  }
+  .photo-slider .slide.is-active{opacity:1;}
+  .slide-arrow{
+    position:absolute; top:50%; transform:translateY(-50%);
+    width:46px; height:46px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background:rgba(16,12,12,.62); color:var(--bone);
+    border:1px solid var(--steel-line); cursor:pointer;
+    transition:background .2s, border-color .2s;
+  }
+  .slide-arrow:hover, .slide-arrow:focus-visible{background:var(--maroon); border-color:var(--maroon-hi);}
+  .slide-arrow svg{width:22px; height:22px;}
+  .slide-arrow.prev{left:14px;}
+  .slide-arrow.next{right:14px;}
+  .slide-dots{
+    position:absolute; left:50%; bottom:14px; transform:translateX(-50%);
+    display:flex; gap:10px;
+    padding:7px 11px; border-radius:999px; background:rgba(16,12,12,.55);
+  }
+  .slide-dots button{
+    width:11px; height:11px; padding:0; border-radius:50%;
+    border:1px solid var(--bone); background:transparent; cursor:pointer;
+  }
+  .slide-dots button.is-active{background:var(--crimson); border-color:var(--crimson);}
+  @media (prefers-reduced-motion:reduce){ .photo-slider .slide{transition:none;} }
+
   .gallery-viewport{
     position:relative;
     overflow:hidden;
