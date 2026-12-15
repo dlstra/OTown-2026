@@ -707,7 +707,7 @@
   .gallery-track{
     display:flex; gap:1rem;
     width:max-content;
-    animation:galleryScroll 32s linear infinite;
+    animation:galleryScroll 64s linear infinite;
   }
   .gallery-track.paused,
   .gallery-track:hover{animation-play-state:paused;}
@@ -734,6 +734,10 @@
     transition:border-color .2s ease, transform .2s ease;
   }
   .gtile:hover{border-color:var(--maroon-hi); transform:translateY(-3px);}
+  /* photo tiles: keep the tile height, let width follow the photo */
+  .gtile.photo{flex:0 0 auto; padding:0; background:var(--void);}
+  .gtile.photo::before{display:none;}
+  .gtile.photo img{height:100%; width:auto; display:block;}
   /* faint claw rake so an empty slot still reads as designed, not broken */
   .gtile::before{
     content:"";

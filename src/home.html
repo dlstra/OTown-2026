@@ -703,7 +703,7 @@
   .gallery-track{
     display:flex; gap:1rem;
     width:max-content;
-    animation:galleryScroll 32s linear infinite;
+    animation:galleryScroll 64s linear infinite;
   }
   .gallery-track.paused,
   .gallery-track:hover{animation-play-state:paused;}
@@ -730,6 +730,10 @@
     transition:border-color .2s ease, transform .2s ease;
   }
   .gtile:hover{border-color:var(--maroon-hi); transform:translateY(-3px);}
+  /* photo tiles: keep the tile height, let width follow the photo */
+  .gtile.photo{flex:0 0 auto; padding:0; background:var(--void);}
+  .gtile.photo::before{display:none;}
+  .gtile.photo img{height:100%; width:auto; display:block;}
   /* faint claw rake so an empty slot still reads as designed, not broken */
   .gtile::before{
     content:"";
@@ -1652,16 +1656,31 @@ document.addEventListener('DOMContentLoaded', function(){
 
     <div class="gallery-viewport">
       <div class="gallery-track" id="galTrack">
-        <div class="gtile"><span class="sub">Photos coming soon</span></div>
-        <div class="gtile"><span class="sub">Photos coming soon</span></div>
-        <div class="gtile"><span class="sub">Photos coming soon</span></div>
-        <div class="gtile"><span class="sub">Photos coming soon</span></div>
-        <div class="gtile"><span class="sub">Photos coming soon</span></div>
-        <div class="gtile" aria-hidden="true"><span class="sub">Photos coming soon</span></div>
-        <div class="gtile" aria-hidden="true"><span class="sub">Photos coming soon</span></div>
-        <div class="gtile" aria-hidden="true"><span class="sub">Photos coming soon</span></div>
-        <div class="gtile" aria-hidden="true"><span class="sub">Photos coming soon</span></div>
-        <div class="gtile" aria-hidden="true"><span class="sub">Photos coming soon</span></div>
+        <div class="gtile photo"><img src="assets/gallery/dls-7260.webp" alt="O-Town Mat Cats wrestler at the Dec 12 tournament" width="866" height="640" loading="lazy"></div>
+        <div class="gtile photo"><img src="assets/gallery/dls-7291.webp" alt="O-Town Mat Cats wrestler at the Dec 12 tournament" width="473" height="640" loading="lazy"></div>
+        <div class="gtile photo"><img src="assets/gallery/dls-7222.webp" alt="O-Town Mat Cats wrestler at the Dec 12 tournament" width="866" height="640" loading="lazy"></div>
+        <div class="gtile photo"><img src="assets/gallery/dls-7249.webp" alt="O-Town Mat Cats wrestler at the Dec 12 tournament" width="473" height="640" loading="lazy"></div>
+        <div class="gtile photo"><img src="assets/gallery/dls-7292.webp" alt="O-Town Mat Cats wrestler at the Dec 12 tournament" width="866" height="640" loading="lazy"></div>
+        <div class="gtile photo"><img src="assets/gallery/dls-7306.webp" alt="O-Town Mat Cats wrestler at the Dec 12 tournament" width="473" height="640" loading="lazy"></div>
+        <div class="gtile photo"><img src="assets/gallery/dls-7230.webp" alt="O-Town Mat Cats wrestler at the Dec 12 tournament" width="866" height="640" loading="lazy"></div>
+        <div class="gtile photo"><img src="assets/gallery/dls-7215.webp" alt="O-Town Mat Cats wrestler at the Dec 12 tournament" width="473" height="640" loading="lazy"></div>
+        <div class="gtile photo"><img src="assets/gallery/dls-7268.webp" alt="O-Town Mat Cats wrestler at the Dec 12 tournament" width="866" height="640" loading="lazy"></div>
+        <div class="gtile photo"><img src="assets/gallery/dls-7301.webp" alt="O-Town Mat Cats wrestler at the Dec 12 tournament" width="473" height="640" loading="lazy"></div>
+        <div class="gtile photo"><img src="assets/gallery/dls-7225.webp" alt="O-Town Mat Cats wrestler at the Dec 12 tournament" width="866" height="640" loading="lazy"></div>
+        <div class="gtile photo"><img src="assets/gallery/dls-7277.webp" alt="O-Town Mat Cats wrestler at the Dec 12 tournament" width="473" height="640" loading="lazy"></div>
+        <!-- second copy so the scroll loops seamlessly -->
+        <div class="gtile photo" aria-hidden="true"><img src="assets/gallery/dls-7260.webp" alt="" width="866" height="640" loading="lazy"></div>
+        <div class="gtile photo" aria-hidden="true"><img src="assets/gallery/dls-7291.webp" alt="" width="473" height="640" loading="lazy"></div>
+        <div class="gtile photo" aria-hidden="true"><img src="assets/gallery/dls-7222.webp" alt="" width="866" height="640" loading="lazy"></div>
+        <div class="gtile photo" aria-hidden="true"><img src="assets/gallery/dls-7249.webp" alt="" width="473" height="640" loading="lazy"></div>
+        <div class="gtile photo" aria-hidden="true"><img src="assets/gallery/dls-7292.webp" alt="" width="866" height="640" loading="lazy"></div>
+        <div class="gtile photo" aria-hidden="true"><img src="assets/gallery/dls-7306.webp" alt="" width="473" height="640" loading="lazy"></div>
+        <div class="gtile photo" aria-hidden="true"><img src="assets/gallery/dls-7230.webp" alt="" width="866" height="640" loading="lazy"></div>
+        <div class="gtile photo" aria-hidden="true"><img src="assets/gallery/dls-7215.webp" alt="" width="473" height="640" loading="lazy"></div>
+        <div class="gtile photo" aria-hidden="true"><img src="assets/gallery/dls-7268.webp" alt="" width="866" height="640" loading="lazy"></div>
+        <div class="gtile photo" aria-hidden="true"><img src="assets/gallery/dls-7301.webp" alt="" width="473" height="640" loading="lazy"></div>
+        <div class="gtile photo" aria-hidden="true"><img src="assets/gallery/dls-7225.webp" alt="" width="866" height="640" loading="lazy"></div>
+        <div class="gtile photo" aria-hidden="true"><img src="assets/gallery/dls-7277.webp" alt="" width="473" height="640" loading="lazy"></div>
       </div>
     </div>
   </div>
